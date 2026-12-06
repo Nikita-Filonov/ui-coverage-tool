@@ -5,7 +5,7 @@ from ui_coverage_tool.src.tracker.storage import UICoverageTrackerStorage
 
 
 class UICoverageTracker:
-    def __init__(self, app: str, settings: Settings | None = None):
+    def __init__(self, app: str, settings: Settings | None = None) -> None:
         self.app = app
         self.settings = settings or get_settings()
 
@@ -16,7 +16,7 @@ class UICoverageTracker:
             selector: str,
             action_type: ActionType,
             selector_type: SelectorType,
-    ):
+    ) -> None:
         self.storage.save(
             CoverageResult(
                 app=AppKey(self.app),
